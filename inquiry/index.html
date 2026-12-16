@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>공사문의 | OA DESIGN</title>
+<meta name="description" content="OA DESIGN 공사문의 — 고객님의 공간을 들려주세요.">
+<meta property="og:title" content="OA DESIGN 공사문의">
+<meta property="og:description" content="Only for you, Always with you — 고객님의 공간을 들려주세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../img/01-31903be34c.webp">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* ================================================================
+     접수 서버 주소는 아래 <script> 맨 위 ENDPOINT 에 넣어요.
+     ================================================================ */
+  :root{
+    --bg:#f4f4f2; --card:#fff; --ink:#111; --sub:#6b6b6b; --mute:#a3a3a3;
+    --line:#e6e6e3; --field:#fafaf9; --accent:#111; --err:#c2410c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:-0.01em}
+  a{color:inherit;text-decoration:none}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line)}
+  .bar{max-width:640px;margin:0 auto;height:56px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;letter-spacing:.14em;font-size:15px}
+  .bar a.home{font-size:13px;color:var(--sub)}
+
+  main{max-width:640px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--mute);font-weight:500}
+  h1{font-size:32px;font-weight:700;letter-spacing:-0.03em;margin:14px 0 12px}
+  .lead{color:var(--sub);font-size:15px;line-height:1.7}
+
+  .card{background:var(--card);border-radius:18px;padding:28px 24px 30px;margin-top:20px}
+  .card:first-of-type{margin-top:32px}
+  .card h2{font-size:16px;font-weight:700;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+
+  .field{padding-top:22px}
+  .label{display:block;font-size:13px;color:var(--sub);margin-bottom:10px;font-weight:500}
+  .req{color:var(--err);margin-left:3px}
+  .hint{font-size:12px;color:var(--mute);margin-top:8px}
+  input[type=text],input[type=tel],input[type=number],textarea{
+    width:100%;border:1px solid var(--line);background:var(--field);border-radius:10px;
+    padding:14px 14px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,background .15s;
+    -webkit-appearance:none;appearance:none}
+  input::placeholder,textarea::placeholder{color:#b9b9b6}
+  input:focus,textarea:focus{border-color:var(--ink);background:#fff}
+  textarea{min-height:140px;resize:vertical;line-height:1.6}
+  .row{display:flex;gap:10px}
+  .row > *{flex:1}
+
+  /* 단일 선택: 동그라미 */
+  .radios{display:flex;flex-direction:column;gap:2px}
+  .radio{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer;font-size:15px;user-select:none}
+  .radio input{position:absolute;opacity:0;pointer-events:none}
+  .radio .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcfcb;flex:none;position:relative;transition:border-color .15s}
+  .radio input:checked + .dot{border-color:var(--ink)}
+  .radio input:checked + .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+  .radio input:focus-visible + .dot{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* 복수 선택 / 칩 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;cursor:pointer;user-select:none}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;
+    background:#fff;color:#333;transition:all .15s}
+  .chip input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+  .etc{margin-top:10px;display:none}
+  .etc.show{display:block}
+
+  .group-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
+
+  /* 사진 */
+  .drop{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+    border:1.5px dashed #d6d6d2;border-radius:12px;padding:22px 12px;cursor:pointer;background:var(--field);text-align:center}
+  .drop b{font-size:14px;font-weight:600}
+  .drop small{font-size:12px;color:var(--mute)}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .thumb{position:relative;background:#f1f1ef;border-radius:10px;padding:6px;display:flex;align-items:center;justify-content:center;min-height:90px}
+  .thumb img{max-width:100%;max-height:140px;width:auto;height:auto;display:block;border-radius:6px} /* 원본 비율 유지 — 자르지 않음 */
+  .thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:24px;cursor:pointer}
+
+  /* 동의 */
+  .agree{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15px}
+  .agree input{position:absolute;opacity:0}
+  .box{width:22px;height:22px;border:1.5px solid #cfcfcb;border-radius:6px;flex:none;margin-top:1px;position:relative}
+  .agree input:checked + .box{background:var(--ink);border-color:var(--ink)}
+  .agree input:checked + .box::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .policy-toggle{background:none;border:0;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-left:32px;margin-top:6px}
+  .policy{display:none;margin-top:12px;background:var(--field);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--sub);line-height:1.7}
+  .policy.show{display:block}
+
+  .submit{width:100%;margin-top:28px;height:58px;border:0;border-radius:14px;background:var(--accent);color:#fff;
+    font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s}
+  .submit:disabled{opacity:.5;cursor:default}
+  .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:18px;line-height:1.7}
+
+  .invalid .label,.invalid .group-title{color:var(--err)}
+  .invalid input[type=text],.invalid input[type=tel],.invalid input[type=number]{border-color:var(--err)}
+  .errmsg{display:none;font-size:12px;color:var(--err);margin-top:8px}
+  .invalid .errmsg{display:block}
+
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* 접수 완료 */
+  #done{display:none;text-align:center;padding:90px 0 40px}
+  #done .check{width:64px;height:64px;border-radius:50%;background:var(--ink);margin:0 auto 26px;position:relative}
+  #done .check::after{content:"";position:absolute;left:24px;top:16px;width:12px;height:24px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+  #done h2{font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px}
+  #done p{color:var(--sub);line-height:1.8}
+  #done .back{display:inline-block;margin-top:34px;padding:14px 26px;border:1px solid var(--ink);border-radius:999px;font-size:14px;font-weight:600}
+  #done .test{margin-top:18px;font-size:12px;color:var(--err)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;
+    padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:700px){
+    main{padding-top:72px}
+    h1{font-size:38px}
+    .card{padding:34px 36px 36px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="../">OA DESIGN</a>
+    <a class="home" href="../">홈페이지 ›</a>
+  </div>
+</header>
+
+<main>
+  <div id="formWrap">
+    <div class="eyebrow">OA DESIGN</div>
+    <h1>공사문의</h1>
+    <p class="lead">안녕하세요 오아디자인 입니다 :)<br>고객님의 공간을 설명해주세요.</p>
+
+    <form id="f" novalidate>
+      <!-- 스팸 방지용 (사람에게는 안 보임) -->
+      <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="sections"></div>
+
+      <section class="card">
+        <h2>개인정보 수집·이용 동의</h2>
+        <div class="field" data-req="agree" data-label="개인정보 동의">
+          <label class="agree"><input type="checkbox" name="agree" value="동의"><span class="box"></span><span>개인정보 수집·이용에 동의해요 <span class="req">*</span></span></label>
+          <button type="button" class="policy-toggle" id="policyBtn">내용 보기</button>
+          <div class="policy" id="policy">
+            <b>수집 항목</b> 성함, 연락처, 현장주소, 현장·공사 정보, 첨부 사진<br>
+            <b>이용 목적</b> 공사 상담, 견적 안내, 접수 확인 알림(카카오 알림톡) 발송<br>
+            <b>보유 기간</b> 상담 종료 후 1년 (계약 시 관계 법령에 따른 기간)<br>
+            동의를 거부할 수 있지만, 거부하시면 상담 접수가 어려워요.
+          </div>
+          <div class="errmsg">동의가 필요해요</div>
+        </div>
+      </section>
+
+      <button class="submit" type="submit" id="submitBtn">문의 보내기</button>
+      <p class="foot">OA DESIGN · Only for you, Always with you<br>보내주신 내용을 확인한 뒤 1~2일 안에 연락드릴게요.</p>
+    </form>
+  </div>
+
+  <div id="done">
+    <div class="check"></div>
+    <h2>문의가 접수됐어요</h2>
+    <p>소중한 공간 이야기 감사해요.<br>내용을 꼼꼼히 확인하고 1~2일 안에 연락드릴게요.</p>
+    <a class="back" href="../">OA DESIGN 둘러보기</a>
+    <p class="test" id="testNote" style="display:none">※ 테스트 모드: 접수 서버가 아직 연결되지 않아 실제로 전송되지 않았어요.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================================================================
+   ① 접수 서버(구글 Apps Script 웹앱) 주소를 여기에 붙여넣어요.
+      비워두면 '테스트 모드'로 동작해요 (전송 안 됨).
+   ================================================================== */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwFpAor3k-GTOi5fxAgj7mwC82gue1zPcqDPAcJp0KpkaKUvZL63wbe4fzwwNWsKiix/exec";
+
+/* ==================================================================
+   ② 질문 목록 — 여기만 고치면 화면이 바뀌어요.
+      type: text | tel | radio | chips(복수) | chips1(단일 칩) | area | textarea | photos
+      req: 필수 여부 / etc: '기타' 선택 시 직접 입력칸 표시
+   ================================================================== */
+const SECTIONS = [
+  { title: "기본 정보", fields: [
+    { key:"name",    label:"성함", type:"text", req:true, ph:"홍길동", auto:"name" },
+    { key:"phone",   label:"연락처", type:"tel", req:true, ph:"010-0000-0000", hint:"알림톡 수신에 사용됩니다 (휴대폰 번호)" },
+    { key:"address", label:"현장주소", type:"text", req:true, ph:"광주시 광산구 ..." },
+  ]},
+  { title: "현장 정보", fields: [
+    { key:"siteType", label:"현장유형", type:"radio", req:true, etc:true,
+      opts:["아파트/오피스텔","단독주택/빌라","상업공간(카페,사무실,병원 등)"] },
+    { key:"area", label:"평수 (평 단위로 입력)", type:"area", req:true, ph:"예: 32" },
+    { key:"startDate", label:"공사시작 예정일", type:"text", req:true, ph:"예: 2027년 3월" },
+    { key:"moveDate",  label:"입주 예정일", type:"text", req:true, ph:"예: 2027년 5월" },
+    { key:"siteState", label:"현장상태", type:"radio", req:true, etc:true,
+      opts:["세입자 거주중","직접 거주중","공실"] },
+    { key:"budget", label:"공사 예산", type:"text", req:true, ph:"예: 1억" },
+  ]},
+  { title: "공사 범위", fields: [
+    { key:"expansion", label:"확장공사", type:"chips", etc:true, multi:true,
+      opts:["거실","주방","방","확장 필요없음","확장 되어있음"] },
+    { key:"sash", label:"사시공사", type:"chips", etc:true, multi:true,
+      opts:["전체교체","부분교체","필름리폼","잘모르겠음"] },
+    { key:"aircon", label:"에어컨", type:"chips", etc:true, multi:true,
+      opts:["시스템에어컨 새로구매","시스템에어컨 기존사용","스탠딩 or 벽걸이 사용","잘모르겠음"] },
+    { key:"wall", label:"벽마감", type:"chips",
+      opts:["전체도배","도배+필름","잘모르겠음"] },
+    { key:"floor", label:"바닥마감", type:"chips", etc:true, multi:true,
+      opts:["강마루 (우드)","강마루 (타일형)","원목마루","타일","잘모르겠음"] },
+    { key:"carpentry", label:"목공사", type:"chips",
+      opts:["전체(무걸레받이+무몰딩)","공용부(무걸레받이+무몰딩)+방(몰딩+걸레받이)","전체(걸레받이+몰딩)"] },
+    { key:"door", label:"문스타일", type:"chips", etc:true, multi:true,
+      opts:["9mm 문선 도어","무문선 도어","히든도어","스텝도어","잘모르겠음"] },
+    { key:"lighting", label:"조명공사", type:"chips", etc:true, hint:"매입등, 간접조명 등 새로 배선작업이 들어가는 공사",
+      opts:["전체적용 (공용부+침실)","부분적용 (공용부만 / 방은 직부등)","잘모르겠음"] },
+    { key:"switch", label:"스위치+콘센트", type:"chips", etc:true, multi:true,
+      opts:["전체 (르그랑 국내형/유럽형)","전체 (융)","공용부(융) + 침실(르그랑 국내형/유럽형)","잘모르겠음"] },
+    { key:"furniture", label:"가구공사", type:"chips", etc:true, multi:true,
+      opts:["현관","주방","보조주방","침실"] },
+    { key:"countertop", label:"주방상판", type:"chips", multi:true,
+      opts:["인조대리석","칸스톤","세라믹","잘모르겠음"] },
+    { key:"bath", label:"욕실공사", type:"chips", etc:true, multi:true,
+      opts:["기본형 (기본구조 유지 + 600*600)","일반형 (기본구조 유지 + 600*1200)","고급형 (구조변경 + 600*1200)","잘모르겠음"] },
+  ]},
+  { title: "기타 정보", fields: [
+    { key:"family", label:"거주 구성원", type:"radio", etc:true,
+      opts:["1인 가구","2인 가구","3인 가구","4인 이상"] },
+    { key:"source", label:"오아디자인을 알게된 경로", type:"chips", etc:true, multi:true,
+      opts:["유튜브","인스타그램","블로그","검색","지인소개"] },
+    { key:"favorite", label:"오아디자인 포트폴리오 중 가장 선호하는 프로젝트", type:"text", ph:"프로젝트명 또는 링크" },
+    { key:"photos", label:"참고 사진 (도면·현재 사진·원하는 스타일, 최대 5장)", type:"photos" },
+    { key:"message", label:"자유롭게 내용 적어주세요", type:"textarea", req:true,
+      ph:"원하시는 분위기, 공간에 대한 고민, 참고사항 등 자유롭게 적어주세요." },
+  ]},
+];
+
+/* ---------------- 화면 만들기 ---------------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function fieldHTML(f){
+  const req = f.req ? '<span class="req">*</span>' : '';
+  const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : '';
+  const err = f.req ? `<div class="errmsg">필수 항목이에요</div>` : '';
+  const attrs = `class="field" data-key="${f.key}" ${f.req ? `data-req="${f.key}" data-label="${esc(f.label)}"` : ''}`;
+  const etcBox = f.etc ? `<div class="etc"><input type="text" name="${f.key}_etc" placeholder="직접 입력해 주세요"></div>` : '';
+  const opts = (f.opts || []).concat(f.etc ? ["기타"] : []);
+
+  switch (f.type){
+    case "text": case "tel":
+      return `<div ${attrs}><label class="label" for="i_${f.key}">${esc(f.label)}${req}</label>
+        <input id="i_${f.key}" type="${f.type}" name="${f.key}" placeholder="${esc(f.ph||'')}" ${f.type==='tel'?'inputmode="numeric" autocomplete="tel"':''} ${f.auto?`autocomplete="${f.auto}"`:''}>${hint}${err}</div>`;
+    case "textarea":
+      return `<div ${attrs}><label class="label" for="i_${f.key}">${esc(f.label)}${req}</label>
+        <textarea id="i_${f.key}" name="${f.key}" placeholder="${esc(f.ph||'')}"></textarea>${hint}${err}</div>`;
+    case "radio":
+      return `<div ${attrs}><span class="label">${esc(f.label)}${req}</span><div class="radios">
+        ${opts.map(o=>`<label class="radio"><input type="radio" name="${f.key}" value="${esc(o)}"><span class="dot"></span>${esc(o)}</label>`).join('')}
+        </div>${etcBox}${hint}${err}</div>`;
+    case "chips": case "chips1": {
+      const multi = f.type === "chips" && f.multi;
+      const t = multi ? "checkbox" : "radio";
+      return `<div ${attrs}><span class="group-title">${esc(f.label)}${req}</span><div class="chips">
+        ${opts.map(o=>`<label class="chip"><input type="${t}" name="${f.key}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}
+        </div>${etcBox}${multi?'<p class="hint">복수 선택 가능</p>':''}${hint}${err}</div>`;
+    }
+    case "area":
+      return `<div ${attrs}><label class="label" for="i_area">${esc(f.label)}${req}</label>
+        <input id="i_area" type="text" name="area" inputmode="decimal" placeholder="${esc(f.ph||'')}">${err}</div>`;
+    case "photos":
+      return `<div ${attrs}><span class="label">${esc(f.label)}</span>
+        <label class="drop"><input type="file" id="photoInput" accept="image/*" multiple hidden>
+          <b>+ 사진 추가</b><small>휴대폰 앨범에서 바로 골라주세요</small></label>
+        <div class="thumbs" id="thumbs"></div></div>`;
+  }
+  return '';
+}
+
+$('#sections').innerHTML = SECTIONS.map(s =>
+  `<section class="card"><h2>${esc(s.title)}</h2>${s.desc?`<p class="hint" style="margin-top:12px">${esc(s.desc)}</p>`:''}
+   ${s.fields.map(fieldHTML).join('')}</section>`).join('');
+
+/* 기타 → 직접입력 칸 열기 */
+document.addEventListener('change', e => {
+  const el = e.target;
+  const field = el.closest('.field');
+  if (!field) return;
+  field.classList.remove('invalid');
+  const etc = $('.etc', field);
+  if (etc){
+    const on = [...field.querySelectorAll(`input[name="${el.name}"]`)].some(i => i.checked && i.value === '기타');
+    etc.classList.toggle('show', on);
+    if (on && el.value === '기타' && el.checked) $('input', etc).focus();
+  }
+});
+document.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
+
+/* 연락처 자동 하이픈 */
+const tel = $('#i_phone');
+tel.addEventListener('input', () => {
+  let d = tel.value.replace(/\D/g,'').slice(0,11);
+  tel.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` :
+    d.length < 11 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+});
+
+/* 유입경로 자동 체크: 링크 뒤에 ?from=instagram 처럼 붙이면 미리 선택돼요 */
+(() => {
+  const from = (new URLSearchParams(location.search).get('from') || '').toLowerCase();
+  const map = { instagram:'인스타그램', insta:'인스타그램', inpock:'인스타그램', blog:'블로그', naver:'블로그', youtube:'유튜브' };
+  if (map[from]){ const i = document.querySelector(`input[name="source"][value="${map[from]}"]`); if (i) i.checked = true; }
+})();
+
+/* 개인정보 내용 보기 */
+$('#policyBtn').onclick = () => { const p = $('#policy'); p.classList.toggle('show'); $('#policyBtn').textContent = p.classList.contains('show') ? '접기' : '내용 보기'; };
+
+/* ---------------- 사진 (자동 압축, 원본 비율 유지) ---------------- */
+const MAX_PHOTOS = 5, MAX_SIDE = 1800, QUALITY = 0.82;
+let photos = []; // {name, type, data(base64), url}
+
+function compress(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth * r), h = Math.round(img.naturalHeight * r);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL('image/jpeg', QUALITY);
+      URL.revokeObjectURL(url);
+      resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type:'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 읽을 수 없어요')); };
+    img.src = url;
+  });
+}
+function renderThumbs(){
+  $('#thumbs').innerHTML = photos.map((p,i) =>
+    `<div class="thumb"><img src="${p.url}" alt=""><button type="button" data-i="${i}" aria-label="삭제">×</button></div>`).join('');
+}
+if ($('#photoInput')) $('#photoInput').addEventListener('change', async e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  for (const f of files){
+    if (photos.length >= MAX_PHOTOS){ toast(`사진은 최대 ${MAX_PHOTOS}장까지 올릴 수 있어요`); break; }
+    if (!f.type.startsWith('image/')) continue;
+    try { photos.push(await compress(f)); renderThumbs(); } catch(err){ toast(err.message); }
+  }
+});
+if ($('#thumbs')) $('#thumbs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  photos.splice(+b.dataset.i, 1); renderThumbs();
+});
+
+/* ---------------- 제출 ---------------- */
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2600); }
+
+function collect(){
+  const fd = new FormData($('#f'));
+  const out = {};
+  const allFields = SECTIONS.flatMap(s => s.fields);
+  for (const f of allFields){
+    if (f.type === 'photos') continue;
+    if (f.type === 'area'){
+      const a = (fd.get('area')||'').trim();
+      out.area = a ? (/평\s*$/.test(a) ? a : `${a}평`) : '';
+      continue;
+    }
+    let vals = fd.getAll(f.key).map(v => String(v).trim()).filter(Boolean);
+    if (f.etc && vals.includes('기타')){
+      const t = (fd.get(f.key + '_etc') || '').trim();
+      vals = vals.map(v => v === '기타' ? (t ? `기타: ${t}` : '기타') : v);
+    }
+    out[f.key] = vals.join(', ');
+  }
+  out.agree = fd.get('agree') ? '동의' : '';
+  out.website = fd.get('website') || '';
+  return out;
+}
+
+function validate(data){
+  let first = null;
+  document.querySelectorAll('[data-req]').forEach(el => {
+    const k = el.dataset.req;
+    let ok = !!(data[k] && String(data[k]).trim());
+    if (k === 'phone') ok = /^01[016789]-?\d{3,4}-?\d{4}$/.test(data.phone || '');
+    if (k === 'area') ok = !!data.area;
+    el.classList.toggle('invalid', !ok);
+    if (k === 'phone' && !ok && data.phone){ const m = $('.errmsg', el); if (m) m.textContent = '휴대폰 번호를 확인해 주세요'; }
+    if (!ok && !first) first = el;
+  });
+  if (first){ first.scrollIntoView({behavior:'smooth', block:'center'}); toast('필수 항목을 확인해 주세요'); return false; }
+  return true;
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = collect();
+  if (!validate(data)) return;
+
+  const btn = $('#submitBtn');
+  btn.disabled = true; btn.textContent = '보내는 중…';
+
+  const payload = Object.assign({}, data, {
+    photos: photos.map(p => ({ name:p.name, type:p.type, data:p.data })),
+    page: location.href, ua: navigator.userAgent, sentAt: new Date().toISOString()
+  });
+
+  try {
+    if (ENDPOINT){
+      // text/plain 으로 보내야 구글 Apps Script가 CORS 오류 없이 받아요
+      const res = await fetch(ENDPOINT, { method:'POST', body: JSON.stringify(payload) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || j.ok === false) throw new Error(j.error || '전송 실패');
+    } else {
+      console.warn('[OA 공사문의] ENDPOINT가 비어 있어 테스트 모드로 동작합니다.', payload);
+      $('#testNote').style.display = 'block';
+      await new Promise(r => setTimeout(r, 600));
+    }
+    $('#toast').classList.remove('show');
+    $('#formWrap').style.display = 'none';
+    $('#done').style.display = 'block';
+    window.scrollTo({ top: 0 });
+  } catch (err){
+    btn.disabled = false; btn.textContent = '문의 보내기';
+    toast('전송이 잘 안 됐어요. 잠시 후 다시 시도해 주세요');
+    console.error(err);
+  }
+});
+</script>
+</body>
+</html>
