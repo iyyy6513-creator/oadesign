@@ -241,6 +241,31 @@ footer{
 footer a{color:inherit;text-decoration:none;}
 footer a:hover{color:var(--ink);}
 
+
+/* ---------- 현장 상세 페이지 ---------- */
+#detail{max-width:1240px;margin:0 auto;padding:56px 16px 80px;}
+.pd-head{max-width:720px;margin-bottom:48px;}
+.pd-back{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:28px;}
+.pd-back:hover{color:var(--ink);}
+.pd-head h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px;}
+.pd-meta{font-size:14px;color:var(--muted);margin:0;}
+.pd-desc{font-size:15px;line-height:1.8;color:#555;margin:20px 0 0;}
+.pd-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.pd-gallery img{display:block;width:100%;height:auto;}
+.pd-gallery .soon{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted);font-size:14px;}
+.pd-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);}
+.pd-nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;}
+.pd-nav a span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:4px;}
+.pd-nav .pd-list{font-size:13px;color:var(--muted);text-align:center;}
+.pd-nav .pd-next{text-align:right;}
+@media (max-width:640px){
+  #detail{padding:32px 8px 56px;}
+  .pd-head{padding:0 8px;margin-bottom:32px;}
+  .pd-head h1{font-size:23px;}
+  .pd-gallery{grid-template-columns:1fr;gap:8px;}
+  .pd-nav{padding:24px 8px 0;}
+}
+
 /* ---------- modal ---------- */
 .modal-bg{
   display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;
@@ -429,6 +454,8 @@ footer{
   </section>
 </main>
 
+<main id="detail" hidden></main>
+
 <footer>
   <span>&copy; OA DESIGN. All rights reserved.</span>
   <span><a href="https://www.instagram.com/oadesign_studio_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://blog.naver.com/oadesign01" target="_blank" rel="noopener">Blog</a> · GWANGJU, KOREA</span>
@@ -436,13 +463,12 @@ footer{
 
 <div class="inq-toast" id="inqToast"></div>
 
-<div class="modal-bg" id="modalBg">
-  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+
 </div>
 
 <script>
 const projects = [
-  { title: "첨단지구 월계동", loc: "광주 광산구 월계동", area: "35평", type: "아파트",
+  { slug: "wolgye", title: "첨단지구 월계동", loc: "광주 광산구 월계동", area: "35평", type: "아파트",
     desc: "웜화이트 벽과 오크 마루, 베이지 패브릭으로 차분하게 정리한 35평 아파트입니다.",
     thumb: "img/p1-01-185b21dc.webp", thumb_w: 1086, thumb_h: 1448,
     images: ["img/p1-01-185b21dc.webp", "img/p1-02-e9945c96.webp", "img/p1-03-69fbfe7a.webp", "img/p1-04-d0c3918b.webp", "img/p1-05-c5b7c8c6.webp", "img/p1-06-343a35fd.webp", "img/p1-07-e79d762b.webp", "img/p1-08-6c3620e7.webp", "img/p1-09-2c05b71b.webp", "img/p1-10-31237976.webp", "img/p1-11-2fe8df29.webp", "img/p1-12-53a91343.webp", "img/p1-13-de7399f6.webp", "img/p1-14-4708ba11.webp", "img/p1-15-ad396f4b.webp", "img/p1-16-ee6d660f.webp", "img/p1-17-6b878291.webp"] }
@@ -486,50 +512,54 @@ projects.forEach(function(p, idx){
   el.innerHTML =
     '<div class="ph" style=""><img src="' + p.thumb + '" width="' + p.thumb_w + '" height="' + p.thumb_h + '" alt="' + p.title + '" decoding="async"' + (idx > 1 ? ' loading="lazy"' : '') + '></div>' +
     '<div class="info"><div class="cat">' + p.type + '</div><div class="ttl">' + p.title + '</div></div>';
-  el.addEventListener('click', function(){ openModal(idx); });
+  el.addEventListener('click', function(){ location.hash = p.slug; });
   grid.appendChild(el);
 });
 
-/* ---- modal ---- */
-var modalBg = document.getElementById('modalBg');
-var modal = document.getElementById('modal');
-var opener = null;
-
-function openModal(idx){
-  var p = projects[idx];
-  modal.innerHTML =
-    '<button class="close" id="mClose" aria-label="닫기">&times;</button>' +
-    '<div class="body">' +
-      '<div class="cat">' + p.type + '</div>' +
-      '<h2>' + p.title + '</h2>' +
-      '<div class="meta">' +
-        '<div><span class="k">위치</span><span class="v">' + p.loc + '</span></div>' +
-        '<div><span class="k">면적</span><span class="v">' + p.area + '</span></div>' +
-        '<div><span class="k">유형</span><span class="v">' + p.type + '</span></div>' +
-      '</div>' +
-      '<p class="desc">' + p.desc + '</p>' +
+/* ---- 현장 상세 페이지 (#slug 로 이동) ---- */
+var mainEl = document.getElementById('top');
+var detailEl = document.getElementById('detail');
+var lastTile = 0;
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function renderDetail(i){
+  var p = projects[i], prev = projects[i-1], next = projects[i+1];
+  detailEl.innerHTML =
+    '<div class="pd-head">' +
+      '<a class="pd-back" href="#project">← 목록</a>' +
+      '<h1>' + esc(p.title) + '</h1>' +
+      '<p class="pd-meta">' + [p.loc, p.area, p.type].filter(function(v){ return v && v !== '-'; }).map(esc).join(' · ') + '</p>' +
+      (p.desc ? '<p class="pd-desc">' + esc(p.desc) + '</p>' : '') +
     '</div>' +
-    '<div class="scroll-gallery">' +
-      (p.images.length ? p.images.map(function(src, i){ return '<img src="' + src + '" alt="' + p.title + '" decoding="async"' + (i ? ' loading="lazy"' : '') + '>'; }).join('')
+    '<div class="pd-gallery">' +
+      (p.images.length ? p.images.map(function(src, k){ return '<img src="' + src + '" alt="' + esc(p.title) + ' 사진 ' + (k+1) + '" decoding="async"' + (k > 3 ? ' loading="lazy"' : '') + '>'; }).join('')
                        : '<p class="soon">상세 사진은 준비 중입니다.</p>') +
-    '</div>';
-  opener = document.querySelectorAll('.tile')[idx];
-  modalBg.classList.add('show');
-  document.body.classList.add('locked');
-  modal.scrollTop = 0;
-  var c = document.getElementById('mClose');
-  c.addEventListener('click', closeModal);
-  c.focus();
+    '</div>' +
+    '<nav class="pd-nav" aria-label="다른 현장">' +
+      (prev ? '<a href="#' + prev.slug + '"><span>이전 현장</span>' + esc(prev.title) + '</a>' : '<span></span>') +
+      '<a class="pd-list" href="#project">목록으로</a>' +
+      (next ? '<a class="pd-next" href="#' + next.slug + '"><span>다음 현장</span>' + esc(next.title) + '</a>' : '<span></span>') +
+    '</nav>';
 }
-function closeModal(){
-  modalBg.classList.remove('show');
-  document.body.classList.remove('locked');
-  if (opener) opener.focus();
+function route(){
+  var h = decodeURIComponent(location.hash.slice(1));
+  var i = -1;
+  projects.forEach(function(p, k){ if (p.slug === h) i = k; });
+  if (i >= 0) {
+    renderDetail(i); lastTile = i;
+    mainEl.hidden = true; detailEl.hidden = false;
+    document.title = projects[i].title + ' | OA DESIGN';
+    window.scrollTo(0, 0);
+  } else {
+    var wasDetail = !detailEl.hidden;
+    detailEl.hidden = true; mainEl.hidden = false;
+    document.title = 'OA DESIGN';
+    var target = h && document.getElementById(h);
+    if (target) target.scrollIntoView();
+    else if (wasDetail) { var t = document.querySelectorAll('.tile')[lastTile]; if (t) { t.scrollIntoView({block:'center'}); t.focus({preventScroll:true}); } }
+  }
 }
-modalBg.addEventListener('click', function(e){ if (e.target === modalBg) closeModal(); });
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape' && modalBg.classList.contains('show')) closeModal();
-});
+window.addEventListener('hashchange', route);
+route();
 
 /* ---- nav active state ---- */
 (function(){
