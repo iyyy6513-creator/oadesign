@@ -157,14 +157,22 @@ nav a.active{color:var(--ink);font-weight:600;}
 .info-list dd a:hover{text-decoration:underline;}
 
 /* ---------- 상담신청 (공사문의 양식과 동일) ---------- */
-.contact-grid{grid-template-columns:260px 1fr;gap:56px;align-items:start;}
-.info-list{position:sticky;top:calc(var(--head) + 24px);}
+.contact .wrap,#contact .wrap{max-width:1240px;}
+.contact-grid{display:block;}
+.info-list{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:24px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 4px;margin-bottom:36px;}
+.info-list .row{flex-direction:column;gap:8px;padding:0;border:none;}
+.info-list dt{width:auto;}
+#inq .fgrid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px;}
+#inq .fgrid.c3{grid-template-columns:repeat(3,1fr);}
+#inq .fgrid .wide{grid-column:1/-1;}
+#inq .radios{flex-direction:row !important;flex-wrap:wrap;gap:0 22px !important;}
 #inq{--bg:#f4f4f2;--card:#fff;--ink:#111;--sub:#6b6b6b;--mute:#a3a3a3;--line:#e6e6e3;--field:#fafaf9;--accent:#111;--err:#c2410c;
-  background:var(--bg);border-radius:20px;padding:30px 24px 34px;color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:-0.01em;}
+  background:var(--bg);border-radius:20px;padding:36px 32px 38px;color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:-0.01em;}
 #inq *{-webkit-tap-highlight-color:transparent}
 #inq .inq-title{font-size:24px;font-weight:700;letter-spacing:-0.03em;margin-bottom:8px}
 #inq .lead{color:var(--sub);font-size:15px;line-height:1.7}
-#inq .card{background:var(--card);border-radius:18px;padding:28px 24px 30px;margin-top:16px}
+#inq .card{background:var(--card);border-radius:18px;padding:30px 36px 34px;margin-top:16px}
 #inq .card:first-of-type{margin-top:24px}
 #inq .card h2{font-size:16px;font-weight:700;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px}
 #inq .field{padding-top:22px}
@@ -267,8 +275,8 @@ footer{
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .cols{grid-template-columns:1fr;gap:28px;}
-  .contact-grid{grid-template-columns:1fr;gap:44px;}
-  .info-list{position:static;}
+  #inq .fgrid,#inq .fgrid.c3{grid-template-columns:1fr;}
+  .info-list{grid-template-columns:1fr 1fr;justify-content:stretch;}
 }
 @media (max-width:720px){
   :root{--pad:20px;--head:65px;}
@@ -387,7 +395,7 @@ footer{
           <div class="row"><dt>Tel</dt><dd>-</dd></div>
           <div class="row"><dt>Email</dt><dd><a href="mailto:oadesign01@naver.com">oadesign01@naver.com</a></dd></div>
           <div class="row"><dt>Address</dt><dd>광주광역시</dd></div>
-          <div class="row"><dt>Hours</dt><dd>평일 10:00 – 18:00</dd></div>
+          <div class="row"><dt>Hours</dt><dd>평일 09:00 – 18:00</dd></div>
           <div class="row"><dt>Channel</dt><dd>Instagram · Blog · KakaoTalk</dd></div>
         </dl>
         <div id="inq">
@@ -587,12 +595,12 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbwFpAor3k-GTOi5fxAgj7m
       req: 필수 여부 / etc: '기타' 선택 시 직접 입력칸 표시
    ================================================================== */
 const SECTIONS = [
-  { title: "기본 정보", fields: [
+  { title: "기본 정보", cols:3, fields: [
     { key:"name",    label:"성함", type:"text", req:true, ph:"홍길동", auto:"name" },
     { key:"phone",   label:"연락처", type:"tel", req:true, ph:"010-0000-0000", hint:"알림톡 수신에 사용됩니다 (휴대폰 번호)" },
     { key:"address", label:"현장주소", type:"text", req:true, ph:"광주시 광산구 ..." },
   ]},
-  { title: "현장 정보", fields: [
+  { title: "현장 정보", cols:3, fields: [
     { key:"siteType", label:"현장유형", type:"radio", req:true, etc:true,
       opts:["아파트/오피스텔","단독주택/빌라","상업공간(카페,사무실,병원 등)"] },
     { key:"area", label:"평수 (평 단위로 입력)", type:"area", req:true, ph:"예: 32" },
@@ -635,7 +643,7 @@ const SECTIONS = [
       opts:["유튜브","인스타그램","블로그","검색","지인소개"] },
     { key:"favorite", label:"오아디자인 포트폴리오 중 가장 선호하는 프로젝트", type:"text", ph:"프로젝트명 또는 링크" },
     { key:"photos", label:"참고 사진 (도면·현재 사진·원하는 스타일, 최대 5장)", type:"photos" },
-    { key:"message", label:"자유롭게 내용 적어주세요", type:"textarea", req:true,
+    { key:"message", label:"자유롭게 내용 적어주세요", type:"textarea", req:true, wide:true,
       ph:"원하시는 분위기, 공간에 대한 고민, 참고사항 등 자유롭게 적어주세요." },
   ]},
 ];
@@ -648,7 +656,7 @@ function fieldHTML(f){
   const req = f.req ? '<span class="req">*</span>' : '';
   const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : '';
   const err = f.req ? `<div class="errmsg">필수 항목이에요</div>` : '';
-  const attrs = `class="field" data-key="${f.key}" ${f.req ? `data-req="${f.key}" data-label="${esc(f.label)}"` : ''}`;
+  const attrs = `class="field${f.wide?' wide':''}" data-key="${f.key}" ${f.req ? `data-req="${f.key}" data-label="${esc(f.label)}"` : ''}`;
   const etcBox = f.etc ? `<div class="etc"><input type="text" name="${f.key}_etc" placeholder="직접 입력해 주세요"></div>` : '';
   const opts = (f.opts || []).concat(f.etc ? ["기타"] : []);
 
@@ -684,7 +692,7 @@ function fieldHTML(f){
 
 $('#inqSections').innerHTML = SECTIONS.map(s =>
   `<section class="card"><h2>${esc(s.title)}</h2>${s.desc?`<p class="hint" style="margin-top:12px">${esc(s.desc)}</p>`:''}
-   ${s.fields.map(fieldHTML).join('')}</section>`).join('');
+   <div class="fgrid${s.cols===3?' c3':''}">${s.fields.map(fieldHTML).join('')}</div></section>`).join('');
 
 /* 기타 → 직접입력 칸 열기 */
 $('#inq').addEventListener('change', e => {
