@@ -259,7 +259,10 @@ footer a:hover{color:var(--ink);}
 .pd-info dt{color:#444;margin:0;}
 .pd-info dd{color:#444;margin:0;}
 .pd-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.pd-gallery img{display:block;width:100%;height:auto;}
+.pd-gallery img{display:block;width:100%;height:auto;cursor:zoom-in;}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out;}
+#lb[hidden]{display:none;}
+#lb img{max-width:94vw;max-height:94vh;width:auto;height:auto;display:block;cursor:default;}
 .pd-gallery .soon{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--muted);font-size:14px;}
 .pd-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);}
 .pd-nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;}
@@ -477,6 +480,7 @@ footer{
 </main>
 
 <main id="detail" hidden></main>
+<div id="lb" hidden><img alt=""></div>
 
 <footer>
   <span>&copy; OA DESIGN. All rights reserved.</span>
@@ -581,6 +585,18 @@ function route(){
     else if (wasDetail) { var t = document.querySelectorAll('.tile')[lastTile]; if (t) { t.scrollIntoView({block:'center'}); t.focus({preventScroll:true}); } }
   }
 }
+/* 사진 크게 보기: 사진 클릭 → 확대, 사진 밖 아무 곳이나 클릭 또는 Esc → 닫기 */
+var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+detailEl.addEventListener('click', function(e){
+  if (e.target.tagName === 'IMG' && e.target.closest('.pd-gallery')) {
+    lbImg.src = e.target.src; lbImg.alt = e.target.alt;
+    lb.hidden = false; document.body.classList.add('locked');
+  }
+});
+function closeLb(){ lb.hidden = true; lbImg.removeAttribute('src'); document.body.classList.remove('locked'); }
+lb.addEventListener('click', function(e){ if (e.target !== lbImg) closeLb(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+window.addEventListener('hashchange', function(){ if (!lb.hidden) closeLb(); });
 window.addEventListener('hashchange', route);
 route();
 
