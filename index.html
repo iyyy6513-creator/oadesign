@@ -258,9 +258,8 @@ footer a:hover{color:var(--ink);}
 .pd-info div{display:grid;grid-template-columns:150px 1fr;padding:4px 0;font-size:14.5px;}
 .pd-info dt{color:#444;margin:0;}
 .pd-info dd{color:#444;margin:0;}
-.pd-gallery{display:flex;flex-direction:column;gap:16px;}
-.pd-row{display:flex;gap:16px;align-items:flex-start;}
-.pd-row img{min-width:0;}
+.pd-gallery{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.pd-gallery img{width:auto !important;height:auto;max-width:100%;max-height:calc(100svh - 120px);}
 .pd-gallery img{display:block;width:100%;height:auto;cursor:zoom-in;}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out;}
 #lb[hidden]{display:none;}
@@ -284,8 +283,7 @@ footer a:hover{color:var(--ink);}
   .pd-head h1{font-size:22px;}
   .pd-info div{grid-template-columns:110px 1fr;}
   .pd-gallery{gap:8px;}
-  .pd-row{flex-direction:column;gap:8px;}
-  .pd-row img{flex:none !important;width:100%;}
+  .pd-gallery img{width:100% !important;max-height:none;}
   .pd-nav{padding:24px 8px 0;}
 }
 
@@ -564,17 +562,8 @@ var detailEl = document.getElementById('detail');
 var lastTile = 0;
 function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function galleryRows(p){
-  var rows = [], run = [];
-  p.images.forEach(function(im, k){
-    var item = { src: im[0], r: im[1] / im[2], k: k };
-    if (item.r > 1) { if (run.length) { rows.push(run); run = []; } rows.push([item]); }
-    else { run.push(item); if (run.length === 2) { rows.push(run); run = []; } }
-  });
-  if (run.length) { var last = rows[rows.length - 1]; if (last && last.length === 2 && last[0].r <= 1) last.push(run[0]); else rows.push(run); }
-  return rows.map(function(row){
-    return '<div class="pd-row">' + row.map(function(it){
-      return '<img src="' + it.src + '" alt="' + esc(p.title) + ' 사진 ' + (it.k + 1) + '" style="flex:' + it.r.toFixed(4) + ' 1 0" decoding="async"' + (it.k > 3 ? ' loading="lazy"' : '') + '>';
-    }).join('') + '</div>';
+  return p.images.map(function(im, k){
+    return '<img src="' + im[0] + '" width="' + im[1] + '" height="' + im[2] + '" alt="' + esc(p.title) + ' 사진 ' + (k + 1) + '" decoding="async"' + (k > 1 ? ' loading="lazy"' : '') + '>';
   }).join('');
 }
 function renderDetail(i){
