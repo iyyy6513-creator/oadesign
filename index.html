@@ -111,11 +111,9 @@ nav a.active{color:var(--ink);font-weight:600;}
 .sec-hero h1.ruled b{font-weight:700;color:var(--ink);}
 
 /* ---------- project grid : 3 per row, tile = photo's own ratio (no crop), even gaps ---------- */
-.grid{display:flex;flex-direction:column;gap:16px;padding:0 16px 16px;max-width:1440px;margin:0 auto;}
-.g-row{display:flex;gap:16px;}
-.g-row > *{min-width:0;}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 16px 16px;max-width:1440px;margin:0 auto;}
 .tile{
-  position:relative;overflow:hidden;cursor:pointer;
+  position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;
   background:var(--surface);border:none;padding:0;display:block;width:100%;
   font:inherit;color:inherit;text-align:left;
 }
@@ -335,8 +333,7 @@ footer a:hover{color:var(--ink);}
   .sec-hero{padding:60px 20px 36px;}
   .sec-hero h1{font-size:26px;letter-spacing:3px;}
   .sec-hero h1.ruled{font-size:15px;letter-spacing:.03em;gap:12px;}
-  .grid,.g-row{gap:12px;}
-  .grid{padding:0 12px 12px;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 12px;}
   #about{padding:72px 0;}
   .about{grid-template-columns:1fr;gap:28px;}
   .about-label{font-size:30px;}
@@ -375,8 +372,7 @@ footer{
   .stat b{font-size:28px;}
 }
 @media (max-width:420px){
-  .grid,.g-row{gap:8px;}
-  .grid{padding:0 8px 8px;}
+  .grid{grid-template-columns:1fr;gap:8px;padding:0 8px 8px;}
   .scroll-gallery{grid-template-columns:1fr;gap:8px;padding:0 0 8px;}
   .sec-hero h1{font-size:23px;letter-spacing:2px;}
   .sec-hero h1.ruled{font-size:14px;letter-spacing:.02em;gap:10px;}
@@ -548,41 +544,17 @@ const projects = [
 
 /* ---- grid ---- */
 var grid = document.getElementById('grid');
-/* 목록: 사진을 자르지 않고 원본 비율 그대로, 한 줄의 높이를 맞춰 정렬 (PC 3장 / 태블릿 2장 / 휴대폰 1장) */
-var tiles = projects.map(function(p, idx){
+projects.forEach(function(p, idx){
   var el = document.createElement('button');
   el.className = 'tile';
-  el.type = 'button';
+    el.type = 'button';
   el.setAttribute('aria-label', p.title + ' 자세히 보기');
-  var r = p.thumb_w / p.thumb_h;
-  el.style.aspectRatio = p.thumb_w + ' / ' + p.thumb_h;
-  el.style.flex = r.toFixed(4) + ' 1 0';
   el.innerHTML =
-    '<div class="ph"><img src="' + p.thumb + '" width="' + p.thumb_w + '" height="' + p.thumb_h + '" alt="' + p.title + '" decoding="async"' + (idx > 2 ? ' loading="lazy"' : '') + '></div>' +
+    '<div class="ph"><img src="' + p.thumb + '"' + (p.thumb_pos ? ' style="object-position:' + p.thumb_pos + '"' : '') + ' width="' + p.thumb_w + '" height="' + p.thumb_h + '" alt="' + p.title + '" decoding="async"' + (idx > 1 ? ' loading="lazy"' : '') + '></div>' +
     '<div class="info"><div class="cat">' + p.type + '</div><div class="ttl">' + p.title + '</div></div>';
   el.addEventListener('click', function(){ location.hash = p.slug; });
-  el._r = r;
-  return el;
+  grid.appendChild(el);
 });
-var gridCols = 0;
-function layoutGrid(){
-  var cols = innerWidth <= 420 ? 1 : innerWidth <= 720 ? 2 : 3;
-  if (cols === gridCols) return;
-  gridCols = cols; grid.innerHTML = '';
-  for (var i = 0; i < tiles.length; i += cols) {
-    var row = document.createElement('div'); row.className = 'g-row';
-    var part = tiles.slice(i, i + cols);
-    part.forEach(function(t){ t.style.flex = cols === 1 ? '1 1 100%' : t._r.toFixed(4) + ' 1 0'; row.appendChild(t); });
-    if (part.length < cols && cols > 1) {          /* 덜 찬 줄은 빈자리를 두어 사진이 과하게 커지지 않게 */
-      var sp = document.createElement('div');
-      sp.style.flex = ((cols - part.length) * 4 / 3).toFixed(4) + ' 1 0';
-      row.appendChild(sp);
-    }
-    grid.appendChild(row);
-  }
-}
-layoutGrid();
-window.addEventListener('resize', layoutGrid);
 
 /* ---- 현장 상세 페이지 (#slug 로 이동) ---- */
 var mainEl = document.getElementById('top');
@@ -628,7 +600,7 @@ function route(){
     document.title = 'OA DESIGN';
     var target = h && document.getElementById(h);
     if (target) target.scrollIntoView();
-    else if (wasDetail) { var t = tiles[lastTile]; if (t) { t.scrollIntoView({block:'center'}); t.focus({preventScroll:true}); } }
+    else if (wasDetail) { var t = document.querySelectorAll('.tile')[lastTile]; if (t) { t.scrollIntoView({block:'center'}); t.focus({preventScroll:true}); } }
   }
 }
 /* 사진 크게 보기: 사진 클릭 → 확대 / ← → 키·화살표·밀기로 넘기기 / 사진 밖 클릭·Esc → 닫기 */
