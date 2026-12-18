@@ -110,7 +110,7 @@ nav a.active{color:var(--ink);font-weight:600;}
 .sec-hero h1.ruled b{font-weight:700;color:var(--ink);}
 
 /* ---------- project grid : 3 per row, tile = photo's own ratio (no crop), even gaps ---------- */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 var(--pad) 16px;max-width:1240px;margin:0 auto;}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 32px 10px;max-width:1920px;margin:0 auto;}
 .tile{
   position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;
   background:var(--surface);border:none;padding:0;display:block;width:100%;
@@ -157,7 +157,7 @@ nav a.active{color:var(--ink);font-weight:600;}
 /* ---------- 상담신청 (공사문의 양식과 동일) ---------- */
 .contact .wrap,#contact .wrap{max-width:1240px;}
 .contact-grid{display:block;}
-.sec-label{max-width:1240px;margin:0 auto;padding:120px var(--pad) 36px;}
+.sec-label{max-width:1920px;margin:0 auto;padding:120px 32px 32px;}
 #contact{padding:120px 0;}
 .contact-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;}
 .contact-wrap .info-list{justify-content:flex-start;text-align:left;margin:0 0 56px;}
@@ -338,11 +338,11 @@ footer a:hover{color:var(--ink);}
   .sec-hero{padding:60px 20px 36px;}
   .sec-hero h1{font-size:26px;letter-spacing:3px;}
   .sec-hero h1.ruled{font-size:15px;letter-spacing:.03em;gap:12px;}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 var(--pad) 12px;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 8px;}
   #about{padding:72px 0;}
   .about{grid-template-columns:1fr;gap:28px;}
   .about-label{font-size:20px;}
-  .sec-label{padding:72px var(--pad) 24px;}
+  .sec-label{padding:72px 16px 24px;}
   #contact{padding:72px 0;}
   .contact-wrap{grid-template-columns:1fr;gap:28px;}
   .about-body h3:not(:first-child){margin-top:40px;}
@@ -380,7 +380,7 @@ footer{
   .stat b{font-size:28px;}
 }
 @media (max-width:420px){
-  .grid{grid-template-columns:1fr;gap:12px;padding:0 var(--pad) 12px;}
+  .grid{grid-template-columns:1fr;gap:8px;padding:0 12px 8px;}
   .scroll-gallery{grid-template-columns:1fr;gap:8px;padding:0 0 8px;}
   .sec-hero h1{font-size:23px;letter-spacing:2px;}
   .sec-hero h1.ruled{font-size:14px;letter-spacing:.02em;gap:10px;}
