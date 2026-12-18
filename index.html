@@ -158,6 +158,12 @@ nav a.active{color:var(--ink);font-weight:600;}
 /* ---------- 상담신청 (공사문의 양식과 동일) ---------- */
 .contact .wrap,#contact .wrap{max-width:1240px;}
 .contact-grid{display:block;}
+.sec-label{max-width:1440px;margin:0 auto;padding:120px 16px 36px;}
+#contact{padding:120px 0;}
+.contact-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;}
+.contact-wrap .info-list{justify-content:flex-start;text-align:left;margin:0 0 56px;}
+.contact-wrap .info-list .row{align-items:flex-start;}
+.contact-wrap #inq{max-width:none;margin:0;}
 .info-list{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 56px;margin:0 auto 72px;text-align:center;}
 .info-list .row{flex-direction:column;align-items:center;gap:8px;padding:0;border:none;}
 .info-list dt{width:auto;}
@@ -337,6 +343,9 @@ footer a:hover{color:var(--ink);}
   #about{padding:72px 0;}
   .about{grid-template-columns:1fr;gap:28px;}
   .about-label{font-size:30px;}
+  .sec-label{padding:72px 12px 24px;}
+  #contact{padding:72px 0;}
+  .contact-wrap{grid-template-columns:1fr;gap:28px;}
   .about-body h3:not(:first-child){margin-top:40px;}
   .about-body p br{display:none;}
   .stats{gap:40px;}
@@ -419,10 +428,7 @@ footer{
   </section>
 
   <section id="project">
-    <div class="sec-hero">
-      <div class="eyebrow">Project</div>
-      <h1 class="ruled"><span>Only for you, <b>Always with you</b></span></h1>
-    </div>
+    <div class="sec-label"><h2 class="about-label">Project</h2></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -441,11 +447,8 @@ footer{
   </section>
 
   <section id="contact">
-    <div class="sec-hero">
-      <div class="eyebrow">Contact</div>
-      <h1 class="ruled"><span>GET IN <b>TOUCH</b></span></h1>
-    </div>
-    <div class="wrap">
+    <div class="wrap contact-wrap">
+      <h2 class="about-label">Contact</h2>
       <div class="contact-grid">
         <dl class="info-list">
           <div class="row"><dt>Email</dt><dd><a href="mailto:oadesign01@naver.com">oadesign01@naver.com</a></dd></div>
