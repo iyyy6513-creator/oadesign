@@ -253,7 +253,7 @@ footer a:hover{color:var(--ink);}
 
 
 /* ---------- 현장 상세 페이지 ---------- */
-#detail{max-width:1240px;margin:0 auto;padding:56px 16px 80px;}
+#detail{max-width:1920px;margin:0 auto;padding:56px 32px 80px;}
 .pd-head{max-width:600px;margin-bottom:56px;}
 .pd-back{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:28px;}
 .pd-back:hover{color:var(--ink);}
@@ -264,8 +264,7 @@ footer a:hover{color:var(--ink);}
 .pd-info div{display:grid;grid-template-columns:150px 1fr;padding:4px 0;font-size:14.5px;}
 .pd-info dt{color:#444;margin:0;}
 .pd-info dd{color:#444;margin:0;}
-.pd-gallery{display:flex;flex-direction:column;align-items:center;gap:16px;}
-.pd-gallery img{width:auto !important;height:auto;max-width:100%;max-height:calc(100svh - 120px);}
+.pd-gallery{display:flex;flex-direction:column;gap:10px;}
 .pd-gallery img{display:block;width:100%;height:auto;cursor:zoom-in;}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out;}
 #lb[hidden]{display:none;}
@@ -284,12 +283,12 @@ footer a:hover{color:var(--ink);}
 .pd-nav .pd-list{font-size:13px;color:var(--muted);text-align:center;}
 .pd-nav .pd-next{text-align:right;}
 @media (max-width:640px){
-  #detail{padding:32px 8px 56px;}
+  #detail{padding:32px 12px 56px;}
   .pd-head{padding:0 8px;margin-bottom:32px;}
   .pd-head h1{font-size:22px;}
   .pd-info div{grid-template-columns:110px 1fr;}
   .pd-gallery{gap:8px;}
-  .pd-gallery img{width:100% !important;max-height:none;}
+
   .pd-nav{padding:24px 8px 0;}
 }
 
